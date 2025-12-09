@@ -1,0 +1,14 @@
+{
+  "devDependencies": {
+    "allure-cypress": "^3.4.1",
+    "cypress": "^15.2.0"
+  },
+  "dependencies": {
+    "cypress-cucumber-preprocessor": "^4.3.1",
+    "cypress-mochawesome-reporter": "^4.0.2"
+  },
+  "cypress-cucumber-preprocessor":{
+    "nonGlobalStepDefinitions": false,
+    "stepDefinitions": "cypress/e2e/Step_definitions"
+  }
+}
