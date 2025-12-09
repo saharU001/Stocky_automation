@@ -49,6 +49,7 @@ And('I enter {string} in the password field', (password) => {
 And(`I click on the submit button`, () => {
     
     cy.get(loginElements.SubmitBtn).should('be.visible').click()
+    cy.log('test')
     
 });
 
