@@ -4,7 +4,7 @@ const cucumber = require('cypress-cucumber-preprocessor').default;
 
 module.exports = defineConfig({
   env:{
-    USER_EMAIL: 'employee',
+    USER_EMAIL: 'employee1',
     USER_PASSWORD: '123',
   },
   
