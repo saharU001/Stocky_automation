@@ -1,33 +1,31 @@
 pipeline {
-    agent any
-    tools {
-        nodejs 'nodejs'
+  agent any
+  tools {
+    nodejs 'nodejs'  // Assure-toi que le nom correspond à ta config Jenkins
+  }
+  stages {
+    stage('Install dependencies') {
+      steps {
+        bat 'npm ci'
+      }
     }
-    stages {
-        stage('Install dependencies') {
-            steps {
-                bat 'npm ci'
-            }
-        }
-        stage('Run Cypress tests') {
-            steps {
-                bat 'npx cypress run --reporter mochawesome --reporter-options reportDir=reports/mochawesome-report,overwrite=false,html=true,json=true'
-            }
-        }
+    stage('Run tests') {
+      steps {
+        bat 'npx cypress run'
+      }
     }
-    post {
-        always {
-            // Archive le rapport JSON/HTML pour pouvoir le consulter plus tard
-            archiveArtifacts artifacts: 'reports/mochawesome-report/**', allowEmptyArchive: true
-            // Publie le rapport HTML dans Jenkins avec HTML Publisher Plugin
-            publishHTML(target: [
-                allowMissing: false,
-                alwaysLinkToLastBuild: true,
-                keepAll: true,
-                reportDir: 'reports/mochawesome-report',
-                reportFiles: 'mochawesome.html',
-                reportName: 'Mochawesome Test Report'
-            ])
-        }
+  }
+  post {
+    always {
+      archiveArtifacts artifacts: 'cypress/reports/**', allowEmptyArchive: true
+      publishHTML(target: [
+        allowMissing: false,
+        alwaysLinkToLastBuild: true,
+        keepAll: true,
+        reportDir: 'cypress/reports',
+        reportFiles: 'mochawesome.html',
+        reportName: 'Mochawesome Report'
+      ])
     }
+  }
 }
