@@ -9,17 +9,17 @@ pipeline {
                 bat 'npm ci'
             }
         }
-        stage('Run Cypress tests') {
+        stage('Run tests') {
             steps {
-                bat 'npx cypress run --reporter mocha-junit-reporter --reporter-options "mochaFile=cypress/results/results.xml,toConsole=true"'
+                // Lance tes tests Mocha avec le reporter qui génère un fichier XML
+                bat 'npx mocha --reporter mocha-junit-reporter --reporter-options mochaFile=results.xml'
             }
         }
     }
     post {
         always {
-            archiveArtifacts artifacts: 'cypress/screenshots/**', allowEmptyArchive: true
-            archiveArtifacts artifacts: 'cypress/videos/**', allowEmptyArchive: true
-            junit 'cypress/results/*.xml'
+            // Ici on dit à Jenkins de chercher le fichier results.xml pour afficher les résultats
+            junit 'results.xml'
         }
     }
 }
